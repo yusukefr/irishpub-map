@@ -17,7 +17,7 @@ import type {
   StorageHashBase,
 } from "@prisma/orm-postgres/contract/types";
 
-export type StorageHash = StorageHashBase<"4ee73e5187a8748d34b95605ee84c9f202368e31f37bf9c3a334261fce037371">;
+export type StorageHash = StorageHashBase<"04bdae2e73079814329fc8e96d1c633878075e63ea89c5b3562cd66e8e797204">;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash = ProfileHashBase<"3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2">;
 
@@ -259,7 +259,7 @@ export type FieldOutputTypes = {
       readonly status_code: CodecTypes["pg/int4@1"]["output"] | null;
     };
     readonly CalendarEvents: {
-      readonly aliases: ReadonlyArray<CodecTypes["pg/text@1"]["output"]>;
+      readonly aliases: ReadonlyArray<CodecTypes["pg/text@1"]["output"] | null>;
       readonly category: CodecTypes["pg/text@1"]["output"] | null;
       readonly created_at: CodecTypes["pg/timestamptz-temporal@1"]["output"];
       readonly date_rule: CodecTypes["pg/jsonb@1"]["output"] | null;
@@ -448,7 +448,7 @@ export type FieldInputTypes = {
       readonly status_code: CodecTypes["pg/int4@1"]["input"] | null;
     };
     readonly CalendarEvents: {
-      readonly aliases: ReadonlyArray<CodecTypes["pg/text@1"]["input"]>;
+      readonly aliases: ReadonlyArray<CodecTypes["pg/text@1"]["input"] | null>;
       readonly category: CodecTypes["pg/text@1"]["input"] | null;
       readonly created_at: CodecTypes["pg/timestamptz-temporal@1"]["input"];
       readonly date_rule: CodecTypes["pg/jsonb@1"]["input"] | null;
@@ -644,7 +644,7 @@ export type StorageColumnTypes = {
       readonly updated_at: CodecTypes["pg/timestamptz-temporal@1"]["output"];
     };
     readonly calendar_events: {
-      readonly aliases: ReadonlyArray<CodecTypes["pg/text@1"]["output"]>;
+      readonly aliases: ReadonlyArray<CodecTypes["pg/text@1"]["output"] | null>;
       readonly category: CodecTypes["pg/text@1"]["output"] | null;
       readonly created_at: CodecTypes["pg/timestamptz-temporal@1"]["output"];
       readonly date_rule: CodecTypes["pg/jsonb@1"]["output"] | null;
@@ -833,7 +833,7 @@ export type StorageColumnInputTypes = {
       readonly updated_at: CodecTypes["pg/timestamptz-temporal@1"]["input"];
     };
     readonly calendar_events: {
-      readonly aliases: ReadonlyArray<CodecTypes["pg/text@1"]["input"]>;
+      readonly aliases: ReadonlyArray<CodecTypes["pg/text@1"]["input"] | null>;
       readonly category: CodecTypes["pg/text@1"]["input"] | null;
       readonly created_at: CodecTypes["pg/timestamptz-temporal@1"]["input"];
       readonly date_rule: CodecTypes["pg/jsonb@1"]["input"] | null;
@@ -1026,7 +1026,7 @@ export namespace Models {
     readonly [RelationKeys]?: "calendar_event_translations_event_id";
   };
   export type public_CalendarEvents = {
-    aliases: ReadonlyArray<CodecTypes["pg/text@1"]["output"]>;
+    aliases: ReadonlyArray<CodecTypes["pg/text@1"]["output"] | null>;
     category: CodecTypes["pg/text@1"]["output"] | null;
     created_at: CodecTypes["pg/timestamptz-temporal@1"]["output"];
     date_rule: CodecTypes["pg/jsonb@1"]["output"] | null;
@@ -1581,7 +1581,7 @@ type ContractBase = Omit<
                     readonly kind: "literal";
                     readonly value: DefaultLiteralValue<"pg/text@1", readonly []>;
                   };
-                  readonly many: { readonly elementNullable: false };
+                  readonly many: { readonly elementNullable: true };
                 };
                 readonly category: {
                   readonly dataType: "pg/text";
@@ -3171,7 +3171,7 @@ type ContractBase = Omit<
               readonly aliases: {
                 readonly nullable: false;
                 readonly type: { readonly kind: "scalar"; readonly codecId: "pg/text@1" };
-                readonly many: { readonly elementNullable: false };
+                readonly many: { readonly elementNullable: true };
               };
               readonly category: {
                 readonly nullable: true;
