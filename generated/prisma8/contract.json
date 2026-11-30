@@ -441,7 +441,7 @@
             "fields": {
               "aliases": {
                 "many": {
-                  "elementNullable": false
+                  "elementNullable": true
                 },
                 "nullable": false,
                 "type": {
@@ -2609,9 +2609,8 @@
                     "value": []
                   },
                   "many": {
-                    "elementNullable": false
+                    "elementNullable": true
                   },
-                  "noCheck": ["elementNotNull"],
                   "nullable": false
                 },
                 "category": {
@@ -4165,7 +4164,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "4ee73e5187a8748d34b95605ee84c9f202368e31f37bf9c3a334261fce037371"
+    "storageHash": "04bdae2e73079814329fc8e96d1c633878075e63ea89c5b3562cd66e8e797204"
   },
   "capabilities": {
     "postgres": {
@@ -4185,11 +4184,15 @@
       "forShare": true,
       "forUpdate": true,
       "insertOnConflictSkip": true,
+      "insertOnConflictTarget": true,
       "insertOnConflictWithoutTarget": true,
+      "jsonAgg": true,
+      "jsonAggWithoutTruncation": true,
       "lateral": true,
       "lockNowait": true,
       "lockOf": true,
       "lockSkipLocked": true,
+      "outerReferencesInDerivedTables": true,
       "returning": true,
       "scalarList": true
     }
