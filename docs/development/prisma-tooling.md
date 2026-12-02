@@ -6,6 +6,8 @@ Prisma ORM 8 RCはSchema ContractとMigration Graphを扱う開発・運用ツ�
 
 Prisma 8 RCは互換性を保証する正式版ではありません。2026-12-01時点でCLI `prisma@8.0.0-rc.25` とPostgreSQL package `@prisma/orm-postgres@8.0.0-rc.25` を使用し、`package.json`とlockfileの両方で個別に完全固定します。CLIのNode.js要件は`>=22.18.0`で、このRepositoryが固定するNode.js 24系を満たします。rc.25では`pg`と`@types/pg`がpeer dependencyになり、`temporal-polyfill`は`^1.0.8`が必要です。rootの`dependencies`に`pg`と`temporal-polyfill`、`devDependencies`に`@types/pg`を明示します。正式版への更新は別タスクとし、設定API、Contract構文、CLI command、生成物、Neon接続を改めて検証します。
 
+CLIとPostgreSQL package間で`@prisma/orm-toolchain`が重複するとContract emitが失敗するため、`8.0.0-rc.25`をrootのdev dependencyとして固定し、overrideで依存ツリー全体を同じ版へ揃えます。
+
 rc.25のUpgrade recipeに従いContractを再生成します。生成型はPostgreSQL target packageが指定するmoduleからimportされます。SQLの`@@map` / `@map`変更はrenameとして計画されるため、Contract再生成後に既存Migration Graphを検査します。現行Contractには`money`型がなく、`lc_monetary`設定変更は対象外です。
 
 ## 配置
