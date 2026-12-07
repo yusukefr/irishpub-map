@@ -14,7 +14,7 @@
     "@irishpub-map/api-client": "*",
     "@irishpub-map/shared": "*",
     "@maplibre/maplibre-react-native": "^11.5.0",
-    "expo": "~58.0.0",
+    "expo": "~58.1.1",
     "expo-constants": "~58.0.15",
     "expo-dev-client": "~58.0.15",
     "expo-linking": "~58.0.14",
