@@ -234,12 +234,23 @@ describe("PubExplorer", () => {
   });
 
   beforeEach(() => {
+    // テストの既定値をモバイルに固定し、jsdomのビューポートに依存しないようにする。
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn((query: string) => ({
+        matches: false,
+        media: query,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      })),
+    );
     resetMaplibreMock();
     mockWebglContext();
     mockGeolocation(undefined);
   });
 
   afterEach(() => {
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
     HTMLCanvasElement.prototype.getContext = originalGetContext;
     mockGeolocation(originalGeolocation);
