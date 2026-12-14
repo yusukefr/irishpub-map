@@ -86,6 +86,6 @@
   },
   "dependencies": {
     "pg": "^8.22.0",
-    "temporal-polyfill": "^1.0.8"
+    "temporal-polyfill": "^1.0.9"
   }
 }
