@@ -40,7 +40,7 @@
     "eslint": "10.11.0",
     "eslint-config-next": "16.4.6",
     "eslint-plugin-jsdoc": "^65.8.6",
-    "postcss": "8.5.32",
+    "postcss": "8.5.35",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2"
   },
