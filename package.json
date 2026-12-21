@@ -57,7 +57,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@playwright/test": "1.63.0",
-    "@prisma/orm-postgres": "8.0.0-rc.25",
+    "@prisma/orm-postgres": "8.0.0-rc.29",
     "@prisma/orm-toolchain": "8.0.0-rc.25",
     "@redocly/cli": "^2.64.0",
     "@storybook/addon-a11y": "11.0.7",
