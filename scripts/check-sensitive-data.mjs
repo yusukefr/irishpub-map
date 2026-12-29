@@ -5,6 +5,7 @@ const PUBLIC_GITHUB_URL_PATTERNS = [
   /^https?:\/\/github\.com\/isaacs\/node-lru-cache(?:\/|$)/i,
   /^https?:\/\/github\.com\/marketplace(?:\/|$)/i,
   /^https?:\/\/github\.com\/neondatabase(?:\/|$)/i,
+  /^https?:\/\/github\.com\/prisma\/orm(?:\/|$)/i,
   /^https?:\/\/github\.com\/shuding\/better-all(?:\/|$)/i,
   /^https?:\/\/api\.github\.com\/repos\/neondatabase(?:\/|$)/i,
 ];
