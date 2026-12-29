@@ -35,12 +35,26 @@ describe("repository safety check", () => {
     expect(findSensitiveData("https://api.github.com/repos/neondatabase/agent-skills")).toEqual([]);
     expect(findSensitiveData("https://github.com/marketplace/actions/neon-schema-diff-github-action")).toEqual([]);
     expect(findSensitiveData("https://github.com/isaacs/node-lru-cache")).toEqual([]);
+    expect(findSensitiveData("https://github.com/prisma/orm/releases/tag/v8.0.1")).toEqual([]);
     expect(findSensitiveData("https://github.com/shuding/better-all")).toEqual([]);
   });
 
   it("checks funding metadata in a root lockfile without flagging public GitHub URLs", () => {
     const fundingUrl = ["https://github", ".com/", "prettier/prettier"].join("");
     const lock = JSON.stringify({ packages: { "": { funding: { type: "individual", url: fundingUrl } } } });
+
+    expect(findSensitiveDataInNpmLock(lock)).toEqual([]);
+  });
+
+  it("allows public Prisma release-note URLs in npm deprecation metadata", () => {
+    const releaseUrl = ["https://github.com/", "prisma/orm/releases/tag/v8.0.1"].join("");
+    const lock = JSON.stringify({
+      packages: {
+        "node_modules/@prisma/orm-postgres": {
+          deprecated: `Prisma 8.0 is released; see ${releaseUrl}`,
+        },
+      },
+    });
 
     expect(findSensitiveDataInNpmLock(lock)).toEqual([]);
   });
